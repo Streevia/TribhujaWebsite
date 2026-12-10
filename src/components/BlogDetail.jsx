@@ -644,6 +644,28 @@ const BlogDetail = () => {
     };
   }, [post]);
 
+   // Canonical URL
+  const canonicalURL = `https://tribhujalife.com/blog/${slug}`;
+
+  let canonicalTag = document.querySelector(
+    'link[rel="canonical"]'
+  );
+
+  if (!canonicalTag) {
+    canonicalTag = document.createElement('link');
+    canonicalTag.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonicalTag);
+  }
+
+  canonicalTag.setAttribute('href', canonicalURL);
+
+  return () => {
+    // Remove dynamically generated canonical tag
+    canonicalTag.remove();
+  };
+
+}, [post, slug]);
+
   if (!post) {
     return (
       <div className="detail-page">
