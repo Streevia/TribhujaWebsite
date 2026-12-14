@@ -617,8 +617,10 @@ const BlogDetail = () => {
       return;
     }
 
+    // Update page title
     document.title = post.metaTitle;
 
+    // Update meta description
     let descriptionTag = document.querySelector(
       'meta[name="description"]'
     );
@@ -626,6 +628,8 @@ const BlogDetail = () => {
     const originalDescription = descriptionTag
       ? descriptionTag.getAttribute('content')
       : null;
+
+    const createdDescription = !descriptionTag;
 
     if (!descriptionTag) {
       descriptionTag = document.createElement('meta');
@@ -635,36 +639,41 @@ const BlogDetail = () => {
 
     descriptionTag.setAttribute('content', post.metaDescription);
 
+    // Create/update the self-referencing canonical URL
+    let canonicalTag = document.querySelector(
+      'link[rel="canonical"]'
+    );
+
+    const originalCanonical = canonicalTag
+      ? canonicalTag.getAttribute('href')
+      : null;
+
+    const createdCanonical = !canonicalTag;
+
+    if (!canonicalTag) {
+      canonicalTag = document.createElement('link');
+      canonicalTag.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalTag);
+    }
+
+    const canonicalURL = `https://tribhujalife.com/blog/${slug}`;
+    canonicalTag.setAttribute('href', canonicalURL);
+
+    // Restore the previous head values when this blog page unmounts
     return () => {
-      if (originalDescription !== null) {
-        descriptionTag.setAttribute('content', originalDescription);
-      } else {
+      if (createdDescription) {
         descriptionTag.remove();
+      } else if (originalDescription !== null) {
+        descriptionTag.setAttribute('content', originalDescription);
+      }
+
+      if (createdCanonical) {
+        canonicalTag.remove();
+      } else if (originalCanonical !== null) {
+        canonicalTag.setAttribute('href', originalCanonical);
       }
     };
-  }, [post]);
-
-   // Canonical URL
-  const canonicalURL = `https://tribhujalife.com/blog/${slug}`;
-
-  let canonicalTag = document.querySelector(
-    'link[rel="canonical"]'
-  );
-
-  if (!canonicalTag) {
-    canonicalTag = document.createElement('link');
-    canonicalTag.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonicalTag);
-  }
-
-  canonicalTag.setAttribute('href', canonicalURL);
-
-  return () => {
-    // Remove dynamically generated canonical tag
-    canonicalTag.remove();
-  };
-
-}, [post, slug]);
+  }, [post, slug]);
 
   if (!post) {
     return (
