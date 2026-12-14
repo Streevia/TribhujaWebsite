@@ -611,41 +611,35 @@ const BlogDetail = () => {
   const { slug } = useParams();
   const post = posts[slug];
 
-  useEffect(() => {
-    if (!post) {
-      document.title = 'Story Not Found | Tribhuja Life';
-      return;
-    }
+  
+useEffect(() => {
+  if (!post) {
+    document.title = 'Story Not Found | Tribhuja Life';
+    return;
+  }
 
-    document.title = post.metaTitle;
+  // Update Page Title
+  document.title = post.metaTitle;
 
-    let descriptionTag = document.querySelector(
-      'meta[name="description"]'
-    );
+  // Update Meta Description
+  let descriptionTag = document.querySelector(
+    'meta[name="description"]'
+  );
 
-    const originalDescription = descriptionTag
-      ? descriptionTag.getAttribute('content')
-      : null;
+  if (!descriptionTag) {
+    descriptionTag = document.createElement('meta');
+    descriptionTag.setAttribute('name', 'description');
+    document.head.appendChild(descriptionTag);
+  }
 
-    if (!descriptionTag) {
-      descriptionTag = document.createElement('meta');
-      descriptionTag.setAttribute('name', 'description');
-      document.head.appendChild(descriptionTag);
-    }
+  descriptionTag.setAttribute(
+    'content',
+    post.metaDescription
+  );
 
-    descriptionTag.setAttribute('content', post.metaDescription);
-
-    return () => {
-      if (originalDescription !== null) {
-        descriptionTag.setAttribute('content', originalDescription);
-      } else {
-        descriptionTag.remove();
-      }
-    };
-  }, [post]);
-
-   // Canonical URL
-  const canonicalURL = `https://tribhujalife.com/blog/${slug}`;
+  // Generate Canonical URL from Current Blog URL
+  const canonicalURL =
+    `https://tribhujalife.com${window.location.pathname}`;
 
   let canonicalTag = document.querySelector(
     'link[rel="canonical"]'
@@ -659,12 +653,8 @@ const BlogDetail = () => {
 
   canonicalTag.setAttribute('href', canonicalURL);
 
-  return () => {
-    // Remove dynamically generated canonical tag
-    canonicalTag.remove();
-  };
-
 }, [post, slug]);
+
 
   if (!post) {
     return (
