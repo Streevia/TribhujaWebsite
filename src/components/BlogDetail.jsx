@@ -611,69 +611,50 @@ const BlogDetail = () => {
   const { slug } = useParams();
   const post = posts[slug];
 
-  useEffect(() => {
-    if (!post) {
-      document.title = 'Story Not Found | Tribhuja Life';
-      return;
-    }
+  
+useEffect(() => {
+  if (!post) {
+    document.title = 'Story Not Found | Tribhuja Life';
+    return;
+  }
 
-    // Update page title
-    document.title = post.metaTitle;
+  // Update Page Title
+  document.title = post.metaTitle;
 
-    // Update meta description
-    let descriptionTag = document.querySelector(
-      'meta[name="description"]'
-    );
+  // Update Meta Description
+  let descriptionTag = document.querySelector(
+    'meta[name="description"]'
+  );
 
-    const originalDescription = descriptionTag
-      ? descriptionTag.getAttribute('content')
-      : null;
+  if (!descriptionTag) {
+    descriptionTag = document.createElement('meta');
+    descriptionTag.setAttribute('name', 'description');
+    document.head.appendChild(descriptionTag);
+  }
 
-    const createdDescription = !descriptionTag;
+  descriptionTag.setAttribute(
+    'content',
+    post.metaDescription
+  );
 
-    if (!descriptionTag) {
-      descriptionTag = document.createElement('meta');
-      descriptionTag.setAttribute('name', 'description');
-      document.head.appendChild(descriptionTag);
-    }
+  // Generate Canonical URL from Current Blog URL
+  const canonicalURL =
+    `https://tribhujalife.com${window.location.pathname}`;
 
-    descriptionTag.setAttribute('content', post.metaDescription);
+  let canonicalTag = document.querySelector(
+    'link[rel="canonical"]'
+  );
 
-    // Create/update the self-referencing canonical URL
-    let canonicalTag = document.querySelector(
-      'link[rel="canonical"]'
-    );
+  if (!canonicalTag) {
+    canonicalTag = document.createElement('link');
+    canonicalTag.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonicalTag);
+  }
 
-    const originalCanonical = canonicalTag
-      ? canonicalTag.getAttribute('href')
-      : null;
+  canonicalTag.setAttribute('href', canonicalURL);
 
-    const createdCanonical = !canonicalTag;
+}, [post, slug]);
 
-    if (!canonicalTag) {
-      canonicalTag = document.createElement('link');
-      canonicalTag.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalTag);
-    }
-
-    const canonicalURL = `https://tribhujalife.com/blog/${slug}`;
-    canonicalTag.setAttribute('href', canonicalURL);
-
-    // Restore the previous head values when this blog page unmounts
-    return () => {
-      if (createdDescription) {
-        descriptionTag.remove();
-      } else if (originalDescription !== null) {
-        descriptionTag.setAttribute('content', originalDescription);
-      }
-
-      if (createdCanonical) {
-        canonicalTag.remove();
-      } else if (originalCanonical !== null) {
-        canonicalTag.setAttribute('href', originalCanonical);
-      }
-    };
-  }, [post, slug]);
 
   if (!post) {
     return (
