@@ -1,9 +1,11 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import Picture from './Picture';
+import { blogIndexMeta } from '../data/blogPosts';
+import { setPageMeta } from '../utils/seo';
 
 const posts = [
   {
@@ -59,6 +61,8 @@ const posts = [
 ];
 
 const Blog = () => {
+  useEffect(() => setPageMeta({ ...blogIndexMeta, path: '/blog' }), []);
+
   return (
     <div className="editorial-page">
       <Navbar />
