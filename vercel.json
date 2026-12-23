@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/tribhuja/",
+      "destination": "/tribhuja/index.html"
+    },
+    {
+      "source": "/tribhuja",
+      "destination": "/tribhuja/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
