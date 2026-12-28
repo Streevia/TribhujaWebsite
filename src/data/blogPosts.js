@@ -17,7 +17,7 @@ export const posts = {
     title: 'Property Price Trends in Kollur: What to Expect in 2027',
     excerpt: 'Explore property trends in Kollur for 2027 and see how luxury flats for sale in Kollur appeal to homebuyers seeking long-term value and growth.',
     // Placeholder image: replace with the post's own image.
-    image: '/assets/images/high.jpeg',
+    image: '/assets/images/property-price-2027.jpeg',
     date: 'December 2026',
     metaTitle: 'Property Trends in Kollur: What to Expect in 2027 | Tribhuja Life',
     metaDescription: 'Explore property trends in Kollur for 2027 and see how luxury flats for sale in Kollur appeal to homebuyers seeking long-term value and growth.',
@@ -62,7 +62,7 @@ export const posts = {
     title: 'Tribhuja and the New Wave of Luxury Apartment Living in Kollur',
     excerpt: "Discover Tribhuja's new wave of luxury apartment living in Kollur, featuring elegant homes, modern amenities and a lifestyle designed for comfort and convenience.",
     // Placeholder image: replace with the post's own image.
-    image: '/assets/images/livingarea.jpg',
+    image: '/assets/images/luxury-apartments-kollur.jpg',
     date: 'December 2026',
     metaTitle: 'Tribhuja the New Wave of Luxury Apartment Living in Kollur',
     metaDescription: "Discover Tribhuja's new wave of luxury apartment living in Kollur, featuring elegant homes, modern amenities and a lifestyle designed for comfort and convenience.",
