@@ -14,6 +14,7 @@ import Blog from './components/Blog';
 import BlogDetail from './components/BlogDetail';
 import ContactUs from './components/ContactUs';
 import ThankYou from './components/ThankYou';
+import TribhujaLanding from './components/TribhujaLanding';
 
 // Below-the-fold sections — split into their own chunks so the initial
 // JS payload is smaller. Framer Motion is heavy and both of these pull
@@ -154,6 +155,7 @@ function App() {
         <Route path="/blog" element={<Blog />} />
 	   <Route path="/blog/:slug" element={<BlogDetail />} />
       <Route path="/contact" element={<ContactUs />} />
+      <Route path="/tribhuja" element={<TribhujaLanding />} />
       <Route path="/thank-you" element={
         <div className="app-container">
           <ThankYou />
