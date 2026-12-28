@@ -155,6 +155,43 @@ const detailStyles = `
   white-space: pre-line;
 }
 
+.detail-copy p + p,
+.detail-copy p + .detail-list,
+.detail-copy .detail-list + p {
+  margin-top: 1.4em;
+}
+
+.detail-copy strong {
+  color: #EDE6DA;
+  font-weight: 600;
+}
+
+.detail-copy a.detail-inline-link {
+  color: #E0A66F;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.detail-copy a.detail-inline-link:hover {
+  color: #B87333;
+}
+
+.detail-list {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: rgba(237, 230, 218, .72);
+}
+
+.detail-list li {
+  padding: 5px 0;
+}
+
+.detail-list li::marker {
+  color: #B87333;
+}
+
 .detail-cta {
   margin: 80px 0 48px;
   padding: 46px 0;
@@ -264,6 +301,69 @@ const detailStyles = `
 }
 `;
 
+// Post text is plain strings in src/data/blogPosts.js. Supported markup:
+//   blank line        -> new paragraph
+//   **bold**          -> <strong>
+//   [label](url)      -> link (tribhujalife.com links stay inside the app)
+//   lines "• ..."     -> bulleted list
+//   lines "1. ..."    -> numbered list
+const SITE_HOST_RE = /^https?:\/\/(www\.)?tribhujalife\.com/i;
+const INLINE_RE = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
+
+const renderInline = (text, keyPrefix) => {
+  const out = [];
+  let last = 0;
+  let match;
+  let i = 0;
+  INLINE_RE.lastIndex = 0;
+  while ((match = INLINE_RE.exec(text))) {
+    if (match.index > last) out.push(text.slice(last, match.index));
+    const key = `${keyPrefix}-${i++}`;
+    if (match[1]) {
+      const href = match[2];
+      if (SITE_HOST_RE.test(href)) {
+        const path = href.replace(SITE_HOST_RE, '') || '/';
+        out.push(<Link key={key} to={path} className="detail-inline-link">{match[1]}</Link>);
+      } else {
+        out.push(
+          <a key={key} href={href} className="detail-inline-link" target="_blank" rel="noopener noreferrer">
+            {match[1]}
+          </a>
+        );
+      }
+    } else {
+      out.push(<strong key={key}>{match[3]}</strong>);
+    }
+    last = INLINE_RE.lastIndex;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+};
+
+const BULLET_RE = /^[•*-]\s+/;
+const NUMBER_RE = /^\d+\.\s+/;
+
+const renderText = (text, keyPrefix) =>
+  text.split(/\n\s*\n/).map((block, b) => {
+    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    const key = `${keyPrefix}-${b}`;
+    if (lines.length && lines.every((l) => BULLET_RE.test(l))) {
+      return (
+        <ul key={key} className="detail-list">
+          {lines.map((l, j) => <li key={j}>{renderInline(l.replace(BULLET_RE, ''), `${key}-${j}`)}</li>)}
+        </ul>
+      );
+    }
+    if (lines.length && lines.every((l) => NUMBER_RE.test(l))) {
+      return (
+        <ol key={key} className="detail-list">
+          {lines.map((l, j) => <li key={j}>{renderInline(l.replace(NUMBER_RE, ''), `${key}-${j}`)}</li>)}
+        </ol>
+      );
+    }
+    return <p key={key}>{renderInline(block, key)}</p>;
+  });
+
 const BlogDetail = () => {
   const { slug } = useParams();
   const post = posts[slug];
@@ -371,7 +471,7 @@ const BlogDetail = () => {
                 className="detail-content-section"
               >
                 <h2>{section.heading}</h2>
-                <p>{section.text}</p>
+                {renderText(section.text, `s${index}`)}
               </section>
             ))}
 

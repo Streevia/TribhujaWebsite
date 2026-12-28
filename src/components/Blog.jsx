@@ -9,6 +9,22 @@ import { setPageMeta } from '../utils/seo';
 
 const posts = [
   {
+    slug: 'property-trends-in-kollur-what-to-expect-in-2027',
+    category: 'Market Trends',
+    title: 'Property Price Trends in Kollur: What to Expect in 2027',
+    excerpt: 'Explore property trends in Kollur for 2027 and see how luxury flats for sale in Kollur appeal to homebuyers seeking long-term value and growth.',
+    image: '/assets/images/high.jpeg',
+    date: 'December 2026',
+  },
+  {
+    slug: 'new-wave-of-luxury-apartment-living-in-kollur',
+    category: 'Luxury Living',
+    title: 'Tribhuja and the New Wave of Luxury Apartment Living in Kollur',
+    excerpt: "Discover Tribhuja's new wave of luxury apartment living in Kollur, featuring elegant homes, modern amenities and a lifestyle designed for comfort and convenience.",
+    image: '/assets/images/livingarea.jpg',
+    date: 'December 2026',
+  },
+  {
     slug: 'hyderabad-real-estate-trends-2026-why-kollur-stands-out',
     category: 'Market Trends',
     title: '2026 Hyderabad Real Estate Trends: Why Buyers Are Moving Toward Kollur',

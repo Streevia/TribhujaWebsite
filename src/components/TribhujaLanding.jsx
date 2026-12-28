@@ -12,7 +12,7 @@ import {
 } from '../data/tribhujaLanding';
 import './TribhujaLanding.css';
 
-const LEAD_API_URL = 'https://zuari.my.salesforce-sites.com/services/apexrest/WebsiteLead/';
+const LEAD_API_URL = '/api/lead';
 
 const PAGE_META = { ...meta, url: PAGE_URL, robots: 'index, follow', ogType: 'website' };
 
