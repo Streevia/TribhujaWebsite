@@ -1,12 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/tribhuja/",
-      "destination": "/tribhuja/index.html"
-    },
-    {
-      "source": "/tribhuja",
-      "destination": "/tribhuja/index.html"
+      "source": "/api/lead",
+      "destination": "https://zuari.my.salesforce-sites.com/services/apexrest/WebsiteLead/"
     },
     {
       "source": "/(.*)",
