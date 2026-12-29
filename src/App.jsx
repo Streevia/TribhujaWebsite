@@ -33,7 +33,8 @@ const SectionFallback = () => (
 );
 
 
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { PAGE_PATH as SEO_PAGE_PATH } from './data/tribhujaLanding';
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -155,7 +156,9 @@ function App() {
         <Route path="/blog" element={<Blog />} />
 	   <Route path="/blog/:slug" element={<BlogDetail />} />
       <Route path="/contact" element={<ContactUs />} />
-      <Route path="/tribhuja" element={<TribhujaLanding />} />
+      <Route path={SEO_PAGE_PATH} element={<TribhujaLanding />} />
+      {/* Old URL of the SEO page; vercel.json also 301-redirects it. */}
+      <Route path="/tribhuja" element={<Navigate to={SEO_PAGE_PATH} replace />} />
       <Route path="/thank-you" element={
         <div className="app-container">
           <ThankYou />
