@@ -29,7 +29,7 @@ const posts = [
     category: 'Connectivity',
     title: 'ORR & Financial District Connectivity: How Kollur Saves Daily Commute Time',
     excerpt: "Explore how Kollur's connectivity to ORR and the Financial District offers homebuyers better accessibility, reduced commute times and a strategic location advantage.",
-    image: '/assets/images/location.png',
+    image: '/assets/images/orr-community.jpg',
     date: 'November 2026',
   },
   {
@@ -37,7 +37,7 @@ const posts = [
     category: 'Lifestyle',
     title: 'High-Rise Living in Kollur: 6 Lifestyle Benefits Families Love',
     excerpt: 'Explore 6 benefits of high-rise living in Kollur, from modern amenities and enhanced security to open views, community spaces and everyday convenience.',
-    image: '/assets/images/high.jpeg',
+    image: '/assets/images/high-rise-living.jpeg',
     date: 'November 2026',
   },
   {
