@@ -105,7 +105,7 @@ export const posts = {
     title: 'ORR & Financial District Connectivity: How Kollur Saves Daily Commute Time',
     excerpt: "Explore how Kollur's connectivity to ORR and the Financial District offers homebuyers better accessibility, reduced commute times and a strategic location advantage.",
     // Placeholder image: replace with the post's own image.
-    image: '/assets/images/location.png',
+    image: '/assets/images/orr-community.jpg',
     date: 'November 2026',
     metaTitle: "ORR & Financial District Access: Kollur's Real Estate Edge | Tribhuja",
     metaDescription: "Explore how Kollur's connectivity to ORR and the Financial District offers homebuyers better accessibility, reduced commute times and a strategic location advantage.",
@@ -143,7 +143,7 @@ export const posts = {
     title: 'High-Rise Living in Kollur: 6 Lifestyle Benefits Families Love',
     excerpt: 'Explore 6 benefits of high-rise living in Kollur, from modern amenities and enhanced security to open views, community spaces and everyday convenience.',
     // Placeholder image: replace with the post's own image.
-    image: '/assets/images/high.jpeg',
+    image: '/assets/images/high-rise-living.jpeg',
     date: 'November 2026',
     metaTitle: '6 Benefits of Choosing High-Rise Apartments in Kollur | Tribhuja',
     metaDescription: 'Explore 6 benefits of high-rise living in Kollur, from modern amenities and enhanced security to open views, community spaces and everyday convenience.',
