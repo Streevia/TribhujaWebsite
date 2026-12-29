@@ -1,4 +1,5 @@
-// Content for the SEO sub-page at /tribhuja.
+// Content for the SEO sub-page at /luxury-3bhk-4bhk-apartments-for-sale-kollur-tellapur-hyderabad/
+// (moved from /tribhuja on 29 Dec 2026; vercel.json redirects the old URL).
 //
 // Plain JS (no JSX) so both the React page and the build-time prerender
 // script (scripts/prerender-tribhuja.mjs) read the same source.
@@ -7,13 +8,14 @@
 // Edit copy here; the page and the static HTML pick it up on the next build.
 
 export const SITE_URL = 'https://www.tribhujalife.com';
-export const PAGE_PATH = '/tribhuja';
+// Trailing slash is intentional: it matches the approved canonical URL.
+export const PAGE_PATH = '/luxury-3bhk-4bhk-apartments-for-sale-kollur-tellapur-hyderabad/';
 export const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 export const meta = {
-  title: '3 & 4 BHK Apartments in Kollur, Hyderabad | Tribhuja',
+  title: 'Luxury 3 & 4BHK Apartments in Kollur Near Tellapur | Tribhuja Life',
   description:
-    'Tribhuja by Zuari Gangothri: premium 3 & 4 BHK apartments in Kollur near ORR Exit 2. 1,679 to 3,126 sq. ft., 9 towers, 72% open space, 1 lakh+ sq. ft. clubhouse.',
+    'Discover premium luxury 3BHK and 4BHK apartments in Kollur near Tellapur, Hyderabad, at Tribhuja Life, with spacious layouts, 50+ amenities, and ORR connectivity.',
   keywords:
     'apartments in Kollur, premium apartments in Kollur, luxury flats in Kollur, 3 BHK flats in Kollur, 4 BHK flats for sale in Kollur, gated communities in Kollur, flats in Kollur Hyderabad, Tribhuja Kollur, Zuari Gangothri Tribhuja',
   image: `${SITE_URL}/assets/images/high.jpeg`,
