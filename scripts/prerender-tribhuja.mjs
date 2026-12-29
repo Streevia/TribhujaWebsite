@@ -1,5 +1,5 @@
-// Runs after `vite build`. Writes dist/tribhuja/index.html: the built
-// index.html with the /tribhuja page's own title, description, canonical and
+// Runs after `vite build`. Writes dist/<PAGE_PATH>/index.html: the built
+// index.html with the SEO landing page's own title, description, canonical and
 // social tags, and the page content rendered into #root. Vercel serves this
 // real file before the catch-all rewrite in vercel.json, so crawlers see a
 // complete, self-canonical page. The React app then takes over as usual.
@@ -24,7 +24,7 @@ await build({
   },
 });
 
-const { render, meta, PAGE_URL } = await import(pathToFileURL(path.join(ssrOut, 'entry.mjs')).href);
+const { render, meta, PAGE_URL, PAGE_PATH } = await import(pathToFileURL(path.join(ssrOut, 'entry.mjs')).href);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -66,12 +66,13 @@ attrTag('name="twitter:description"', 'content', meta.description, 'twitter:desc
 attrTag('name="twitter:image"', 'content', meta.image, 'twitter:image');
 attrTag('name="twitter:image:alt"', 'content', meta.imageAlt, 'twitter:image:alt');
 
-const body = render('/tribhuja');
+const body = render(PAGE_PATH);
 replaceOnce(/<div id="root"><\/div>/, `<div id="root">${body}</div>`, '#root');
 
-const outDir = path.join(dist, 'tribhuja');
+const outRel = PAGE_PATH.replace(/^\/+|\/+$/g, '');
+const outDir = path.join(dist, outRel);
 await mkdir(outDir, { recursive: true });
 await writeFile(path.join(outDir, 'index.html'), html);
 await rm(ssrOut, { recursive: true, force: true });
 
-console.log(`prerender-tribhuja: wrote dist/tribhuja/index.html (${(html.length / 1024).toFixed(1)} kB)`);
+console.log(`prerender-tribhuja: wrote dist/${outRel}/index.html (${(html.length / 1024).toFixed(1)} kB)`);

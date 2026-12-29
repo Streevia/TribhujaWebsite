@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import Picture from './Picture';
+import Picture, { withWebp } from './Picture';
 import { blogIndexMeta } from '../data/blogPosts';
 import { setPageMeta } from '../utils/seo';
 
@@ -13,7 +13,7 @@ const posts = [
     category: 'Market Trends',
     title: 'Property Price Trends in Kollur: What to Expect in 2027',
     excerpt: 'Explore property trends in Kollur for 2027 and see how luxury flats for sale in Kollur appeal to homebuyers seeking long-term value and growth.',
-    image: '/assets/images/property-price-2027.jpeg',
+    image: '/assets/images/property-price-2027.jpg',
     date: 'December 2026',
   },
   {
@@ -23,6 +23,22 @@ const posts = [
     excerpt: "Discover Tribhuja's new wave of luxury apartment living in Kollur, featuring elegant homes, modern amenities and a lifestyle designed for comfort and convenience.",
     image: '/assets/images/luxury-apartments-kollur.jpg',
     date: 'December 2026',
+  },
+  {
+    slug: 'orr-financial-district-access-kollur-real-estate-advantage',
+    category: 'Connectivity',
+    title: 'ORR & Financial District Connectivity: How Kollur Saves Daily Commute Time',
+    excerpt: "Explore how Kollur's connectivity to ORR and the Financial District offers homebuyers better accessibility, reduced commute times and a strategic location advantage.",
+    image: '/assets/images/orr-community.jpg',
+    date: 'November 2026',
+  },
+  {
+    slug: '6-benefits-of-choosing-high-rise-apartments-in-kollur',
+    category: 'Lifestyle',
+    title: 'High-Rise Living in Kollur: 6 Lifestyle Benefits Families Love',
+    excerpt: 'Explore 6 benefits of high-rise living in Kollur, from modern amenities and enhanced security to open views, community spaces and everyday convenience.',
+    image: '/assets/images/high-rise-living.jpeg',
+    date: 'November 2026',
   },
   {
     slug: 'hyderabad-real-estate-trends-2026-why-kollur-stands-out',
@@ -130,6 +146,7 @@ const Blog = () => {
                   >
                     <Picture
                       src={post.image}
+                      mobileSrc={withWebp(post.image)}
                       alt={post.title}
                       style={{
                         width: '100%',

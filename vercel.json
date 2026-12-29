@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/tribhuja",
+      "destination": "/luxury-3bhk-4bhk-apartments-for-sale-kollur-tellapur-hyderabad/",
+      "permanent": true
+    },
+    {
+      "source": "/tribhuja/",
+      "destination": "/luxury-3bhk-4bhk-apartments-for-sale-kollur-tellapur-hyderabad/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/lead",

@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import Picture from './Picture';
+import Picture, { withWebp } from './Picture';
 
 import { posts } from '../data/blogPosts';
 import { setPageMeta } from '../utils/seo';
@@ -161,6 +161,10 @@ const detailStyles = `
   margin-top: 1.4em;
 }
 
+.detail-lead {
+  margin: 0 0 56px;
+}
+
 .detail-copy strong {
   color: #EDE6DA;
   font-weight: 600;
@@ -307,6 +311,7 @@ const detailStyles = `
 //   [label](url)      -> link (tribhujalife.com links stay inside the app)
 //   lines "• ..."     -> bulleted list
 //   lines "1. ..."    -> numbered list
+// A post may also have `intro` text, shown above the table of contents.
 const SITE_HOST_RE = /^https?:\/\/(www\.)?tribhujalife\.com/i;
 const INLINE_RE = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
 
@@ -437,6 +442,7 @@ const BlogDetail = () => {
             <div className="detail-image">
               <Picture
                 src={post.image}
+                mobileSrc={withWebp(post.image)}
                 alt={post.title}
                 style={{
                   width: '100%',
@@ -450,6 +456,10 @@ const BlogDetail = () => {
 
         <article className="detail-article">
           <div className="detail-copy">
+            {post.intro && (
+              <div className="detail-lead">{renderText(post.intro, 'intro')}</div>
+            )}
+
             <div className="detail-toc" aria-label="Table of contents">
               <h2>Table of Contents</h2>
 
