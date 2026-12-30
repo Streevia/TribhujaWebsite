@@ -4,7 +4,8 @@
 // Plain JS (no JSX) so both the React page and the build-time prerender
 // script (scripts/prerender-tribhuja.mjs) read the same source.
 //
-// Source of truth: the approved "Tribhuja Sub-Page Content" Google Doc.
+// Source of truth: the approved "Tribhuja Sub-Page Content" Google Doc
+// (keyword-optimised copy supplied 30 Dec 2026).
 // Edit copy here; the page and the static HTML pick it up on the next build.
 
 export const SITE_URL = 'https://www.tribhujalife.com';
@@ -25,7 +26,7 @@ export const meta = {
 export const hero = {
   h1: 'Premium 3 & 4 BHK Apartments in Kollur, Hyderabad',
   intro: [
-    'Tribhuja by Zuari Gangothri is a premium residential community near ORR Exit 2 in Kollur, Hyderabad. It brings together contemporary architecture, spacious residences and lifestyle amenities, with convenient connectivity to the Financial District, Gachibowli and the western IT corridor.',
+    "Discover thoughtfully designed premium apartments in Kollur, Hyderabad at Tribhuja by Zuari Gangothri. Located near ORR Exit 2, this residential community brings together contemporary architecture, spacious residences and lifestyle amenities. With connectivity to the Financial District, Gachibowli and Hyderabad's western IT corridor, Tribhuja offers a well-connected address for homebuyers exploring luxury flats for sale in Hyderabad. Homebuyers exploring luxury apartments in Kollur can discover thoughtfully planned 3 and 4 BHK residences at Tribhuja.",
   ],
   rera: {
     label: 'TG RERA Registration Nos.:',
@@ -53,12 +54,13 @@ export const whyKollur = {
   eyebrow: 'Why Choose Kollur?',
   h2: 'A Growing Residential Destination in West Hyderabad',
   paragraphs: [
-    'Kollur is emerging as a preferred residential destination thanks to its connectivity to major employment hubs, developing infrastructure and access to everyday social amenities, which continue to draw homebuyers exploring flats and apartments in Kollur.',
-    'Its location near ORR Exit 2 offers convenient travel towards the Financial District, Gachibowli and other key parts of West Hyderabad.',
+    'Kollur is gaining prominence as a residential destination due to its connectivity to major employment hubs, developing infrastructure and access to established social amenities. These advantages are attracting homebuyers exploring flats for sale in Kollur and apartments for sale in Kollur. With growing residential demand, Kollur flats for sale are attracting homebuyers looking for well-connected addresses in West Hyderabad.',
+    'Its proximity to ORR Exit 2 makes commuting towards the Financial District, Gachibowli and other parts of West Hyderabad convenient.',
   ],
   advantage: {
-    h3: 'Location Advantage',
-    columns: ['Destination', 'Travel Estimate'],
+    // The approved copy presents this as a table headed "Location Advantage | Travel Estimate".
+    h3: null,
+    columns: ['Location Advantage', 'Travel Estimate'],
     rows: [
       ['ORR Exit 2', '2 mins'],
       ['23 km Solar Cycling Track', '2 mins'],
@@ -112,9 +114,9 @@ export const residences = {
   eyebrow: 'Luxury 3 & 4 BHK Residences',
   h2: 'Explore Spacious 3 & 4 BHK Apartments in Kollur',
   paragraphs: [
-    'For homebuyers comparing 3 BHK flats in Kollur, Tribhuja offers layouts that balance everyday functionality with contemporary design.',
-    'For families who need more room, the 4 BHK apartments provide space for a home workspace, family activities and personal areas.',
-    'If you are comparing 4 BHK flats, review the floor plans to find the configuration that suits your requirements.',
+    'Those exploring 3 BHK apartments in Kollur or comparing 3 BHK luxury flats for sale in Kollur can discover layouts that balance everyday functionality with contemporary design. Those searching for 3 BHK flats for sale in Kollur can also explore spacious residences designed for contemporary family living.',
+    'For families looking for additional space, Tribhuja also offers 4 BHK luxury apartments in Kollur. These residences provide greater flexibility for dedicated workspaces, family activities and personal spaces.',
+    'If you are comparing 4 BHK flats for sale in Kollur, explore the available floor plans to understand the layouts and find a configuration that suits your requirements.',
   ],
   configLabel: 'Available Configurations:',
   configValue: '3 & 4 BHK | 1,679 to 3,126 sq. ft.',
@@ -130,8 +132,8 @@ export const amenities = {
   eyebrow: 'Amenities & Gated Community',
   h2: 'Experience Lifestyle Living at One of the Premium Gated Communities in Kollur',
   paragraphs: [
-    'Today’s homebuyers look beyond the apartment itself, to spaces for fitness, recreation, leisure and social connection.',
-    'Tribhuja brings together indoor and outdoor spaces designed for different lifestyle preferences.',
+    'When exploring gated communities in Kollur, homebuyers often look beyond the apartment itself. Access to fitness, recreation, leisure and social spaces plays an important role in choosing a residential community.',
+    'Tribhuja brings together dedicated indoor and outdoor spaces designed to support different lifestyle preferences.',
   ],
   groups: [
     {
@@ -141,7 +143,7 @@ export const amenities = {
     },
     {
       h3: 'Outdoor Amenities',
-      items: ['Landscaped open spaces', 'Outdoor recreation areas', 'Spaces for fitness and leisure', 'Dedicated family and children’s activity spaces'],
+      items: ['Landscaped open spaces', 'Outdoor recreation areas', 'Spaces for fitness and leisure', "Dedicated family and children's activity spaces"],
       image: { src: '/assets/images/The-pool.png', alt: 'Swimming pool and landscaped outdoor amenities at Tribhuja' },
     },
     {
@@ -156,12 +158,12 @@ export const architecture = {
   eyebrow: 'Architecture & Design',
   h2: 'More Light. More Air. More Privacy.',
   paragraphs: [
-    'Designed by LAVA Architects, Tribhuja is planned around three ideas that shape everyday living:',
+    'Designed by LAVA Architects, Tribhuja follows a residential planning philosophy centred around three essentials.',
   ],
   principles: [
-    { name: 'Prakash', text: 'Planning guided by the sun’s path to bring natural light into the homes.' },
-    { name: 'Vayu', text: 'Orientation that encourages natural airflow and cross ventilation.' },
-    { name: 'Sukoon', text: 'Privacy through thoughtful layouts and corner homes.' },
+    { name: 'Prakash', text: "Planning that considers the sun's path to bring natural light into homes." },
+    { name: 'Vayu', text: 'Architectural orientation that encourages natural airflow.' },
+    { name: 'Sukoon', text: 'Greater residential privacy through thoughtful layouts and corner home planning.' },
   ],
   image: '/assets/images/sky.jpeg',
   imageAlt: 'Tribhuja architecture by LAVA Architects, designed for light and air',
@@ -169,7 +171,7 @@ export const architecture = {
 
 export const gallery = {
   h2: 'Gallery',
-  paragraphs: ['A glimpse of the architecture, residences, clubhouse and lifestyle spaces at Tribhuja.'],
+  paragraphs: ['Explore the architecture, residences, clubhouse and lifestyle spaces at Tribhuja.'],
   images: [
     { src: '/assets/images/arrival.jpeg', alt: 'Arrival plaza at Tribhuja, Kollur', w: 1918, h: 883 },
     { src: '/assets/images/lobby.png', alt: 'Double-height entrance lobby at Tribhuja', w: 1919, h: 883 },
@@ -195,27 +197,27 @@ export const faqs = {
   items: [
     {
       q: 'What should I consider before buying an apartment in Kollur?',
-      a: 'Look at connectivity, surrounding infrastructure, construction quality, layout, ventilation, open spaces and everyday conveniences before deciding.',
+      a: "Consider the location's connectivity, surrounding infrastructure, construction quality, apartment layout, ventilation, open spaces and access to everyday conveniences before making a decision.",
     },
     {
       q: 'Is Kollur suitable for professionals working in the Financial District and Gachibowli?',
-      a: 'Yes. Kollur’s location near ORR Exit 2 offers convenient access to the employment hubs of West Hyderabad, including the Financial District and Gachibowli.',
+      a: "Yes. Kollur's access to ORR Exit 2 makes it a convenient residential option for professionals commuting to major employment hubs across West Hyderabad.",
     },
     {
       q: 'What are the advantages of choosing a corner apartment?',
-      a: 'Corner apartments have more external exposure, which can improve natural light, ventilation and privacy, depending on the layout and orientation.',
+      a: 'Corner apartments generally offer additional external exposure, which can support better natural light, ventilation and privacy, depending on the layout and orientation.',
     },
     {
       q: 'Why are open spaces important in a high-rise residential community?',
-      a: 'Open spaces give residents room for outdoor activity and relaxation, and make a high-rise community feel more spacious.',
+      a: 'Open spaces provide room for outdoor activities, recreation and relaxation while creating a more spacious residential environment.',
     },
     {
       q: 'What should I look for when choosing 4 BHK flats for sale in Kollur?',
-      a: 'Review bedroom sizes, living and dining areas, ventilation, storage, privacy and the overall floor plan.',
+      a: "Consider bedroom dimensions, living and dining areas, ventilation, storage, privacy and the overall layout. Reviewing the floor plan can help you understand how effectively the available space meets your family's requirements.",
     },
     {
       q: 'What are the advantages of choosing a gated community in Kollur?',
-      a: 'A gated community offers planned spaces, recreational facilities, landscaping and shared amenities for residents.',
+      a: 'Gated communities bring residential spaces, recreational facilities, landscaped areas and shared amenities within a planned environment. This offers residents convenient access to several everyday lifestyle facilities.',
     },
   ],
 };
@@ -223,8 +225,8 @@ export const faqs = {
 export const siteVisit = {
   h2: 'Book a Site Visit',
   paragraphs: [
-    'Explore the 3 and 4 BHK residences at Tribhuja in person.',
-    'Our team will share the latest floor plans, pricing and availability.',
+    'Explore premium 3 and 4 BHK residences at Tribhuja by Zuari Gangothri, Kollur.',
+    'Get the latest floor plans, pricing and availability.',
   ],
   fields: { name: 'Full Name', phone: 'Phone Number', when: 'Preferred Site Visit Date & Time' },
   submit: 'Book Your Site Visit',
