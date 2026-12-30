@@ -196,7 +196,7 @@ const TribhujaLanding = () => {
               <Eyebrow>{whyKollur.eyebrow}</Eyebrow>
               <h2 id="tl-why" className="tl-h2">{whyKollur.h2}</h2>
               {whyKollur.paragraphs.map((p) => <p key={p} className="tl-body">{p}</p>)}
-              <h3 className="tl-h3">{whyKollur.advantage.h3}</h3>
+              {whyKollur.advantage.h3 && <h3 className="tl-h3">{whyKollur.advantage.h3}</h3>}
               <table className="tl-table">
                 <thead>
                   <tr>{whyKollur.advantage.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
